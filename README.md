@@ -1,4 +1,4 @@
-# three-way-split-protocol
+# Train, validation and test splits
 
 Runnable experiments on the **train / validation / test protocol itself** —
 what each set is for, how validation scores become dishonest when you tune on
@@ -45,18 +45,7 @@ seeds.
 | `run_protocol.py` | CLI entry point: runs each experiment over several seeds, prints averaged tables plus a summary of the honest protocol. |
 | `requirements.txt` | numpy + scikit-learn. |
 
-```mermaid
-flowchart TD
-    G[synthetic dataset] --> S[60/20/20 stratified split]
-    S --> E1[1. best-of-N on one\nvalidation split]
-    S --> E2[2. best-of-N via\n5-fold CV]
-    S --> E3[3. retrain winner on\ntrain + val]
-    S --> E4[4. adaptive selection\non the test set]
-    E1 --> R[averaged tables:\noptimism gap, inflation]
-    E2 --> R
-    E3 --> R
-    E4 --> R
-```
+![Train, validation and test splits workflow from synthetic dataset to averaged tables:](docs/architecture.svg)
 
 ## Run it
 
